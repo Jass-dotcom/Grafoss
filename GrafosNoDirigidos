@@ -1,0 +1,31 @@
+import java.util.*;
+
+class GrafoNoDirigido {
+    private Map<String, List<String>> listaAdyacencia;
+
+    public GrafoNoDirigido() {
+        listaAdyacencia = new HashMap<>();
+    }
+    public void agregarVertice(String vertice) {
+        listaAdyacencia.putIfAbsent(vertice, new ArrayList<>());
+    }
+    public void agregarArista(String v1, String v2) {
+        listaAdyacencia.get(v1).add(v2);
+        listaAdyacencia.get(v2).add(v1);
+    }
+    public void mostrarGrafo() {
+        for (String vertice : listaAdyacencia.keySet()) {
+            System.out.println(vertice + " -> " + listaAdyacencia.get(vertice));
+        }
+    }
+
+    public static void main(String[] args) {
+        GrafoNoDirigido grafo = new GrafoNoDirigido();
+        grafo.agregarVertice("A");
+        grafo.agregarVertice("B");
+        grafo.agregarVertice("C");
+        grafo.agregarArista("A", "B");
+        grafo.agregarArista("A", "C");
+        grafo.mostrarGrafo();
+    }
+}
